@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    restart: always
+    ports:
+      - "${SHOP_BIND_ADDRESS:-127.0.0.1}:${SHOP_PORT:-8000}:8000"
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,[::1]}"
+      SHOP_DB_PATH: /data/db.sqlite3
+    volumes:
+      - database:/data
+      - uploads:/app/uploads
+    command: sh -c "python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:8000 --noreload"
+
+volumes:
+  database:
+  uploads:

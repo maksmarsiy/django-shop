@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!pyproject.toml
+!poetry.lock
+!mysite/
+!mysite/**/
+!mysite/**/*.py
+!mysite/**/*.html
+!mysite/shopapp/fixtures/products-fixture.json
+mysite/uploads/
